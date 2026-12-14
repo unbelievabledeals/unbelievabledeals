@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deal Nation — Live Price Drops & Loot Alerts</title>
+  <meta name="description" content="Join Deal Nation on WhatsApp or Telegram for real-time price drops, glitch deals, and verified discounts across Amazon, Flipkart, Myntra, and Ajio." />
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          animation: {
+            'blob': 'blob 8s infinite alternate',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '50%': { transform: 'translate(20px, -25px) scale(1.08)' },
+              '100%': { transform: 'translate(-15px, 15px) scale(0.96)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '200% 0' },
+              '100%': { backgroundPosition: '-200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Subtle grid background */
+    .bg-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Interactive cursor spotlight on card */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(251, 191, 36, 0.08),
+        transparent 40%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Button shine sweep */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shine::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.22),
+        transparent
+      );
+      transform: skewX(-20deg);
+      transition: left 0.6s ease;
+    }
+    .btn-shine:hover::after {
+      left: 140%;
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 antialiased selection:bg-amber-400 selection:text-slate-950 min-h-screen flex flex-col justify-between relative overflow-x-hidden bg-grid">
+
+  <!-- Ambient Glow Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-24 -left-20 w-80 h-80 bg-amber-500/20 rounded-full blur-[110px] animate-blob"></div>
+    <div class="absolute top-1/2 -right-24 w-96 h-96 bg-emerald-500/15 rounded-full blur-[120px] animate-blob" style="animation-delay: 2s;"></div>
+    <div class="absolute -bottom-24 left-1/3 w-80 h-80 bg-sky-500/15 rounded-full blur-[110px] animate-blob" style="animation-delay: 4s;"></div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-grow flex items-center justify-center px-4 py-10">
+    <div id="main-card" class="spotlight-card w-full max-w-md rounded-3xl bg-slate-900/80 backdrop-blur-xl border border-white/10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.7)] p-6 sm:p-8">
+      
+      <div class="relative z-10">
+        <!-- Top Status Pill -->
+        <!-- <div class="flex justify-center mb-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-semibold tracking-wide uppercase">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Live Price Tracker Active
+          </div>
+        </div> -->
+
+        <!-- Brand Logo & Title -->
+        <div class="flex flex-col items-center text-center">
+          <div class="w-[40%] h-[40%]">
+            <img src="assets/DealNationDP.png" alt="Logo">
+          </div>
+          
+          <!-- <h1 class="text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-amber-300 bg-clip-text text-transparent">
+            Deal Nation
+          </h1> -->
+          <p class="mt-2 text-sm text-slate-400 leading-relaxed max-w-xs">
+            Instant loot alerts, price glitches & verified discounts across India’s top stores.
+          </p>
+        </div>
+
+        <!-- Quick Stats Strip -->
+        <div class="mt-5 grid grid-cols-3 gap-2 py-2.5 px-3 rounded-2xl bg-white/[0.03] border border-white/[0.06] text-center">
+          <div>
+            <div class="text-sm font-bold text-white font-mono">24/7</div>
+            <div class="text-[11px] text-slate-400">Live Alerts</div>
+          </div>
+          <div class="border-x border-white/10">
+            <div class="text-sm font-bold text-amber-400 font-mono">50–85%</div>
+            <div class="text-[11px] text-slate-400">Avg. Drops</div>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-emerald-400 font-mono">100%</div>
+            <div class="text-[11px] text-slate-400">Verified</div>
+          </div>
+        </div>
+
+        <!-- Join Buttons -->
+        <div class="mt-6 space-y-3">
+          <!-- WhatsApp CTA -->
+          <a 
+            id="whatsapp-link"
+            href="https://whatsapp.com/channel/0029Vb9cdNuATRSgOzOEn233" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn-shine group w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#25D366] to-[#1ebe5d] text-slate-950 font-semibold shadow-lg shadow-[#25D366]/20 hover:shadow-[#25D366]/35 hover:scale-[1.015] transition-all duration-300"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-slate-950/15 flex items-center justify-center shrink-0">
+                <svg class="w-10 h-10 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+              </span>
+              <div class="text-left">
+                <div class="text-sm font-extrabold leading-tight">Join Our WhatsApp Channel</div>
+                <div class="text-xs font-medium text-slate-900/80">Get all price drops directly on WhatsApp</div>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-950/70 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+
+          <!-- Telegram CTA -->
+          <a 
+            id="telegram-link"
+            href="https://t.me/the_deal_nation" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="btn-shine group w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-gradient-to-r from-[#2AABEE] to-[#229ED9] text-white font-semibold shadow-lg shadow-[#229ED9]/20 hover:shadow-[#229ED9]/35 hover:scale-[1.015] transition-all duration-300"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+              </span>
+              <div class="text-left">
+                <div class="text-sm font-extrabold leading-tight">Join Our Telegram Channel</div>
+                <div class="text-xs font-medium text-white/85">Get all price drops directly on Telegram</div>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white/80 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Join Both Recommendation Banner -->
+        <div class="mt-4 flex items-start gap-2.5 rounded-2xl bg-amber-400/[0.08] border border-amber-400/20 px-3.5 py-2.5 text-left">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            <span class="font-semibold text-amber-300">Recommended:</span> Join both channels so you continue getting instant deal alerts even if one channel goes down or faces issues.
+          </p>
+        </div>
+
+        <!-- Supported Stores Pills -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-1.5 text-[11px] font-medium text-slate-400">
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">Amazon</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">Flipkart</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">Myntra</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">Ajio</span>
+          <span class="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08]">+ More</span>
+        </div>
+
+        <!-- Share Utility -->
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+          <span class="text-xs text-slate-400">Know someone who loves deals?</span>
+          <button 
+            id="copy-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-amber-300 bg-amber-400/10 hover:bg-amber-400/20 border border-amber-400/25 rounded-xl transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-text">Share Page</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2 rounded-full bg-slate-800 border border-white/15 text-xs font-medium text-white shadow-xl flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      Invite link copied to clipboard!
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="relative z-10 py-5 text-center text-xs text-slate-500 px-4">
+    <p>&copy; <span id="year"></span> Deal Nation. Affiliate links may be used at no extra cost to you.</p>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const card = document.getElementById("main-card");
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+      });
+
+      const copyBtn = document.getElementById("copy-btn");
+      const copyText = document.getElementById("copy-text");
+      const toast = document.getElementById("toast");
+
+      const showToast = () => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+        copyText.textContent = "Copied!";
+        setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-2");
+          copyText.textContent = "Share Page";
+        }, 2200);
+      };
+
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          showToast();
+        } catch (err) {
+          const tempInput = document.createElement("input");
+          tempInput.value = window.location.href;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand("copy");
+          document.body.removeChild(tempInput);
+          showToast();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
